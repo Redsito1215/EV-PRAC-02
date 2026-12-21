@@ -129,12 +129,40 @@
 		\toprule
 		\textbf{Criterio del caso} & \textbf{Monolito modular} & \textbf{SOA (servicios)} & \textbf{Microservicios síncronos} & \textbf{Microservicios con cola de mensajes} \\
 		\midrule
-		Portal saturado que bloquea el envío de lecturas & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		Pasarela de pagos que tarda hasta 25 s & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		Pérdida de señal de 15 a 60 min & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		Actualizar sin detener el sistema & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		Equipo de 3 desarrolladores & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		Costo de operación con 3 servidores & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
+		Portal saturado que bloquea el envío de lecturas &
+		No cambia, comparte recuersos con el portal saturado &
+		Resuelve si se asignan recursoso propios al servicio de lecturas &
+		Resuelve al escalar el portal y aislar las lecturas &
+		Resuelve al aislar la recepción y encola las 18\,000 lecturas diarias. \\
+
+		Pasarela de pagos que tarda hasta 25 s &
+		No cambia, la espera consume recursos compartidos. &
+		No cambia si mantiene llamadas directas a la pasarela. &
+		No cambia, el solicitante espera hasta 25 segundos. &
+		Resuelve el bloqueo al procesar los pagos en segundo plano. \\
+
+		Pérdida de señal de 15 a 60 min &
+		No cambia, requiere almacenamiento local. &
+		No cambia, lso servicios necesitan conexión. &
+		No cambia por sí sola, requiere una cola local en la tableta. \\
+
+		Actualizar sin detener el sistema &
+		No cambia, se despliega toda la aplicación. &
+		Resuelve con despliegues independientes y réplicas. &
+		Resuelve con actualizaciones graduales de cada servicio. &
+		Resuelve al actualizar consumidores sin perder mensajes persistentes en colas durables.\\
+
+		Equipo de 3 desarrolladores &
+		No cambia, conserva una aplicación facil de mantener. &
+		Empeora al gestiones contratos e integración de servicios. &
+		Empeora por las pruebas y el monitoreo distribuido. &
+		Empeora al añadir la gestión de colas y reintentos\\
+
+		Costo de operación con 3 servidores &
+		No cambia, mantiene un despliegue sencillo. &
+		Empeora la administración de varios servicios. &
+		Empeora por el consumo de recuros y monitoreo. &
+		Empeora por los recursos adicionales bróker y su almacenamiento. \\
 		\bottomrule
 	\end{tabularx}
 	\renewcommand{\arraystretch}{1}
@@ -142,10 +170,49 @@
 \end{respuesta}
 
 \begin{respuesta}[a.2 -- Decisión y opciones descartadas]
-	\textbf{Opción elegida (o combinación):} \guia{...}
-	\vspace{0.8cm}
+	\textbf{Opción elegida (o combinación):}
+	Para el caso de AguaClara considero mejor implementar
+	una arquitectura basada en microservicios con cola de mensajes
+	mediante RabbitMQ, completando con una comunicación
+	síncrona mediante REST para las consultas que requieren
+	una respuesta inmediata.
 
-	\textbf{Por qué descarto cada una de las otras opciones (con datos del caso):} \guia{...}
+	La propuesta consiste en esperar el registro de lecturas,
+	el procesamiento de pagos, las notificaciones y el portal
+	ciudadano, manteniendo el cálculo de planillas y la gestión
+	de deudas dentro de un mismo servicio de facturación.
+
+	Esta decisión permite aislar el procesamiento de las
+	18\,000 lecturas diarias de la saturación del portal que
+	ocurre entre el 1 y el 5 de cada mes.
+
+	Ademas las solicitudes de pago se procesan mediante
+	una cola de mensajes, evitando que los segundos que
+	puede tardar la pasarela externa bloqueen el portal
+	o interrumpan el calcúlo.
+
+	Para los 12 lecturistas se va a utilizar
+	almacentamiento local en las tabletas mediante SQLite,
+	permitiendo registrar lecturas durante las
+	interrupciones de señal de 15 a 60 minutos
+	y sincronizarlas al recuperar la conexión.
+	\medskip
+
+	\textbf{Por qué descarto cada una de las otras opciones (con datos del caso):}
+	\begin{itemize}[leftmargin=*,itemsep=3pt]
+		\item \textbf{Monolito modular:}
+		Aunque facilita el mantenimiento para un equipo de
+		tres desarrolladores, conserva el despliegue conjuntos
+		de los módulos. La saturacion del portal durante los
+		primeros cinco días del mes podrpia seguir afectando
+		al registro de lecturas.
+		\item \textbf{Soa (servicios):}
+		Permite escalar individualmente los servicios,
+		basada en servicios de mayor tamaño, integración
+		centralizada y llamadas directas añadiría complejidad
+		para los tres desarrolladores.
+		\item
+	\end{itemize}
 	\vspace{1.6cm}
 
 	\textbf{Qué pierdo al elegir esta opción:} \guia{...}
