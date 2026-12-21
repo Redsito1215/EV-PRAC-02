@@ -377,8 +377,26 @@
 		La empresa dispone de tres desarrolladores
 		y tres servidores.
 		RabbitMQ permite implementar una solución
-		de mensajeria para
+		de mensajeria para las 18\,000 lecturas
+		diarias, sujeto a verificar los picos de carga.
 	\end{itemize}
+	\textbf{Manejo de fallos:}
+	Se utilizarán colas durables, mensajes persistentes
+	y confirmaciones de publicación y procesamiento.
+	Si un consumidor se encuentra temporalmente
+	inactivo, los mensajes podrán permanecer almacenados
+	hasta que vuelva a estar disponible.
+	En el caso de los pagos, se utilizará un identificador
+	único por transaccipon y se verificará su estado
+	antes de repetir una solicitud, evitando realizar
+	un cobro dos veces.
+	\medskip
+
+	\textbf{Por qué descarto Kafka:}
+	Kafka sería conveniente si AguaClara necesitara
+	reprocesar grandes historiales de eventos,
+	alimentar numerosos consumidores independientes
+	o realizar análiss continuos de datos en tiempo real.
 \end{respuesta}
 
 % ---------------- Inciso d ----------------
@@ -390,37 +408,132 @@
 		\toprule
 		\textbf{Contenedor (servicio)} & \textbf{Servidor} & \textbf{Red(es)} & \textbf{Volumen} & \textbf{Por qué ahí} \\
 		\midrule
-		\guia{...} & \guia{S1/S2/S3} & \guia{...} & \guia{sí/no} & \guia{...} \\
-		\guia{...} & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		\guia{...} & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
-		\guia{...} & \guia{...} & \guia{...} & \guia{...} & \guia{...} \\
+		Portal ciudadano &
+		S1 &
+		frontend &
+		No &
+		Dispone de recursos propios para atender los
+		miles de consultas entre el 1 y el 5 de cada mes. \\
+
+		PostgreSQl de lectura &
+		S2 &
+		lecturas &
+		Sí &
+		Almacena las lecturas de forma persistente y
+		mantiene acceso local desde su servicio. \\
+
+		Servicio de facturación &
+		S3 &
+		backend y datos &
+		No &
+		Calcula las planillas y actualiza las deudas
+		a partir de las lecturas y pagos confirmados. \\
+
+		Servicio de pagos &
+		S3 &
+		backend y datos &
+		No &
+		Procesa los cobros pendientes sin bloquear
+		el portal durante los 25 segundos de espera
+		de la pasarela. \\
+
+		Servicio de notificaciones &
+		S3 &
+		backend &
+		No &
+		Procesa los mensajes de envio SMS de
+		manera independiente y permite realizar
+		reintentos. \\
+
+		RabbitMQ &
+		S3 &
+		backend &
+		SÍ &
+		Mantiene las colas durables y los mensajes
+		persistentes pendientes de procesamiento. \\
+
 		\bottomrule
 	\end{tabularx}
 	\renewcommand{\arraystretch}{1}
-	\guia{Agregue las filas que necesite.}
+	\medskip
+	\textbf{Configuración de Docker Compose:}
+	Cada servicio se empaquetará mediante una imagen
+	Docker versionada.
+	Los contenedores de un mismo servidor se comunicarán
+	mediante redes Docker de tipo bridge.
+	Las bases de datos permanecerán en redes internas
+	sin exposición directa a Internet.
 \end{respuesta}
 
 \begin{respuesta}[d.2 -- Justificación]
-	\textbf{Cómo evito que el portal afecte al envío de lecturas:} \guia{...}
-	\vspace{0.8cm}
+	\textbf{Cómo evito que el portal afecte al envío de lecturas:}
+	El portal ciudadano se ejecutará en el servidor S1,
+	mientras que el servicio de lecturas y su base de
+	datos PostgreSQL estarán ubicados en el servidor S2.
+	Esta distribución permite que ambos componentes
+	dispongan de recursos independientes de procesamiento
+	y memoria.
+	Durante los primeros cinco dias de cada mes, cuando
+	el portal recibe miles de consultas.
+	Adicionamente, Docker permitirá establecer límites
+	de CPU y memoria para los contenedores.
+	El servicio de lecturas almacenará cada registro en
+	PostgreSQL antes de confirmar su recepción.
+	\medskip
 
-	\textbf{Cómo actualizo un servicio sin perder datos:} \guia{...}
-	\vspace{0.8cm}
+	\textbf{Cómo actualizo un servicio sin perder datos:}
+	Cada servicio contará con una imagen docker versioanda,
+	permitiendo actualizar únicamente el contenedor
+	corresponiente sin detener todos los componenetes
+	de la arquitectura.
+	Antes de realizar una actualización se generarán
+	respaldos de las bases de datos y se comprobará que
+	la nueva versión sea compatible con la estructura
+	de datos existentes.
+	RabbitMQ conservará los mensajes persistentes en
+	colas durables hasta que los consumidores también
+	conservarán las lecturas pendientes en SQLite
+	hasta recibir la confirmacion dle servidor.
 \end{respuesta}
 
 % ---------------- Inciso e ----------------
 \inciso{e}{1,25/10, Unidad I} Cuando un lecturista pierde la señal durante 60 minutos, el sistema queda dividido en dos partes que no se comunican. Decide qué debe priorizar el sistema en ese momento: \textbf{seguir registrando lecturas}, aunque la sede central vea datos desactualizados (disponibilidad), o \textbf{rechazar registros} hasta que vuelva la conexión (consistencia). Justifica tu decisión con el modelo CAP. Explica cómo se pondrían de acuerdo los datos cuando vuelva la conexión, por ejemplo qué pasa si la lectura del mismo medidor se registró dos veces.
 
 \begin{respuesta}[e -- Decisión según el modelo CAP]
-	\textbf{Mi sistema prioriza:} \guia{disponibilidad (AP) / consistencia (CP).}\\
-	\textbf{Justificación con el modelo CAP y los datos del caso:} \guia{...}
-	\vspace{1.0cm}
+	\textbf{Mi sistema prioriza:}
+	{disponibilidad (AP) / consistencia (CP).}
+	para el registro de lecturas.
+	\medskip
+	\textbf{Justificación con el modelo CAP y los datos del caso:}
+	Según el modelo CAP, ocurre una partición
+	de red, un sistema distribuido elige entre
+	mantener la consistencia o la
+	disponibilidad de las operaciones.
+	Esta decisión se aplica al registro de las lecturas.
+	Para las operaciones financieras que eviten confirmar
+	pagos sin verificar la transacción.
+	\medskip
 
-	\textbf{Cómo se reconcilian los datos al volver la conexión:} \guia{...}
-	\vspace{1.0cm}
+	\textbf{Cómo se reconcilian los datos al volver la conexión:}
+	Cuando la tableta recupere la conexión a Internet,
+	se iniciará automáticamente un proceso de
+	sincronización mediante una api rest.
+	El procedimiento seria el siguiente
+	\begin{enumerate}[leftmargin=*,itemsep=3pt]
+		\item se identifican las lecturas almacendadas
+		\item se envían al servicio de lecturas
+		\item el servidor valida los datos
+		\item ñas lecturas validas se almacenan
+		\item la tableta cambia el estado
+	\end{enumerate}
+	De esta manera, la información de las tabletas
+	y del servidor central converge mediante un
+	modelo de consistencia eventual.
+	\medskip
 
-	\textbf{Cómo evito que una lectura quede registrada dos veces:} \guia{...}
-	\vspace{0.8cm}
+	\textbf{Cómo evito que una lectura quede registrada dos veces:}
+	Cada lectura contará con un identificador único
+	universal (UUID).
 \end{respuesta}
 
 \end{document}
