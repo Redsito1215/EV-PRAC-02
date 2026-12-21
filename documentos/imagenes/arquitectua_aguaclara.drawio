@@ -1,0 +1,168 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="SQ2pxo4jWpnZFPO7eGkR">
+    <mxGraphModel dx="2049" dy="1126" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-3" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-4" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="REST-Sincronización" vertex="1">
+          <mxGeometry relative="1" x="-0.0421" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="12 tabletas SQLite local" vertex="1">
+          <mxGeometry height="60" width="120" x="330" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-18" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-7">
+          <mxGeometry relative="1" x="-0.1905" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="415" />
+              <mxPoint x="290" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-19" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="SQL" vertex="1">
+          <mxGeometry relative="1" x="-0.6442" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="servicio de lecturas" vertex="1">
+          <mxGeometry height="60" width="120" x="330" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-14" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="640" />
+              <mxPoint x="370" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-15" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=8;" value="REST. CONSULTAR DEUDA" vertex="1">
+          <mxGeometry relative="1" x="-0.4871" y="-2" as="geometry">
+            <mxPoint x="2" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-16" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="460" />
+              <mxPoint x="510" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-17" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Solicitud de cobro" vertex="1">
+          <mxGeometry relative="1" x="-0.7304" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Portal ciudadano consultas y pagos" vertex="1">
+          <mxGeometry height="60" width="120" x="100" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-22" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-9">
+          <mxGeometry relative="1" x="-0.0833" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-23" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="pago confirmado" vertex="1">
+          <mxGeometry relative="1" x="0.3275" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-24" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-25" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="HTTPS" vertex="1">
+          <mxGeometry relative="1" x="0.669" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Servicio de pagos" vertex="1">
+          <mxGeometry height="60" width="120" x="630" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="POSTGRESQL&lt;div&gt;Lecturas&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="230" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-28" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-29" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Lecturas y pagos confirmados" vertex="1">
+          <mxGeometry relative="1" x="0.3365" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-30" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-31" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="notificar pago" vertex="1">
+          <mxGeometry relative="1" x="-0.1726" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="RABBITMQ&lt;div&gt;Colas de mensajes&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="490" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Pasarela de pagos" vertex="1">
+          <mxGeometry height="60" width="120" x="720" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-34" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-35" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="SQL" vertex="1">
+          <mxGeometry relative="1" x="-0.1605" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Servicio de facturación&lt;div&gt;Planillas y deudas&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="310" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-36" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-37" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="HTTPS" vertex="1">
+          <mxGeometry relative="1" x="0.0194" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Servicio de notificaciones" vertex="1">
+          <mxGeometry height="60" width="120" x="490" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-20" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.424;entryY=-0.037;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="440" />
+              <mxPoint x="540.9" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-21" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Lectura registrada" vertex="1">
+          <mxGeometry relative="1" x="-0.4429" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-26" edge="1" parent="1" source="nkhuffLTISP4xwtmVZ-r-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.288;entryY=1.067;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="nkhuffLTISP4xwtmVZ-r-6">
+          <mxGeometry relative="1" x="-0.0025" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="460" />
+              <mxPoint x="664.6" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-27" connectable="0" parent="nkhuffLTISP4xwtmVZ-r-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Procesar cobro" vertex="1">
+          <mxGeometry relative="1" x="-0.356" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="POSTGRESQL&lt;div&gt;Facturacion&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="310" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="nkhuffLTISP4xwtmVZ-r-33" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Proveedor externo&lt;div&gt;SMS&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="490" y="850" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
